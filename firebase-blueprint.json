@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Mari's private companion profile and voice/thinking preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the signed-in user." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "preferredVoice": {
+          "type": "string",
+          "enum": ["Umbriel", "Enceladus", "Iapetus", "Algenib", "Achird", "Zubenelgenubi", "Algieba", "Puck", "Alnilam", "Charon", "Schedar", "Orus", "Fenrir", "Rasalgethi", "Sadachbia", "Sadaltager", "Aoede", "Sulafat", "Vindemiatrix", "Kore", "Zephyr", "Leda", "Callirhoe", "Despina", "Achernar", "Erinome", "Gacrux", "Autonoe", "Laomedeia", "Pulcherrima"],
+          "description": "Selected natural voice for Gemini TTS and Live API."
+        },
+        "autoPlayVoiceReplies": { "type": "boolean", "description": "Whether AI audio replies play automatically." },
+        "deepThinkingDefault": { "type": "boolean", "description": "Whether deep thinking mode is active by default." },
+        "aiRepliesUsed": { "type": "integer", "description": "Number of AI replies used in current quota." },
+        "aiReplyLimit": { "type": "integer", "description": "Maximum AI replies allowed before upgrade." },
+        "planTier": { "type": "string", "enum": ["FREE", "PACK_100", "UNLIMITED"], "description": "Active quota/plan tier." },
+        "themeOption": {
+          "type": "string",
+          "enum": ["PINK_CUTE", "PURPLE_CUTE", "BLUE_SERENE", "ALL_BLACK", "PURE_WHITE", "PINK_WHITE"],
+          "description": "Selected app theme palette."
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "preferredVoice", "autoPlayVoiceReplies", "deepThinkingDefault", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Persistent conversation message (text, voice note, or live voice transcript).",
+      "type": "object",
+      "properties": {
+        "sender": { "type": "string", "enum": ["USER", "AI"], "description": "Message author role." },
+        "text": { "type": "string", "description": "Message text or audio transcript." },
+        "kind": { "type": "string", "enum": ["TEXT", "VOICE_NOTE", "LIVE_VOICE"], "description": "Message modality." },
+        "audioDurationMs": { "type": "integer", "description": "Duration in milliseconds for voice messages." },
+        "usedDeepThinking": { "type": "boolean", "description": "Whether deep thinking mode generated this reply." },
+        "voiceName": { "type": "string", "description": "Male TTS voice identifier used for audio synthesis." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["sender", "text", "kind", "audioDurationMs", "usedDeepThinking", "voiceName", "createdAt", "updatedAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Long-term memory entry shared by Mari, distinguishing confirmed facts from assumptions.",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string", "description": "Concise memory summary." },
+        "category": {
+          "type": "string",
+          "enum": ["ACONTECIMENTO", "PREFERENCIA", "PESSOA", "ASSUNTO_RECORRENTE"],
+          "description": "Memory classification."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["CONFIRMED", "ASSUMPTION"],
+          "description": "Whether confirmed directly by Mari or inferred as an assumption."
+        },
+        "sourceSnippet": { "type": "string", "description": "Short context snippet." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["content", "category", "confidence", "sourceSnippet", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferences scoped strictly to the authenticated user."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Persistent private chat history scoped to the authenticated user."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Persistent long-term memory items scoped to the authenticated user."
+    }
+  }
+}

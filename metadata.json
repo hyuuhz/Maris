@@ -1,0 +1,6 @@
+{
+  "name": "Para Mari",
+  "description": "Aplicativo privado de companhia virtual por texto e voz com memória persistente para Mari.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

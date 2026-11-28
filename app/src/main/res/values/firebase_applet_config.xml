@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-paramari-6aac08e4-f674-426d-80c3-3de67ce8fbe8</string>
+    <string name="recaptcha_site_key" translatable="false">6LdxujMuAAAAAKOfCHovOhc_wT6stQfvCj3dVb0A</string>
+</resources>
